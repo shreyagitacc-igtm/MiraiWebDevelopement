@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Christmas Wonderland 🎄</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #24466b, #08152d 75%);
+}
+
+h1 {
+    color: #ffe6a0;
+    font-size: 38px;
+    text-shadow: 0 0 20px gold;
+    margin: 15px;
+}
+
+#scene {
+    position: relative;
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+}
+
+#tree {
+    position: relative;
+    width: 220px;
+    height: 390px;
+    margin-top: 50px;
+}
+
+.star {
+    color: gold;
+    font-size: 55px;
+    position: absolute;
+    top: -35px;
+    left: 80px;
+    animation: glow 1s infinite alternate;
+}
+
+.branch {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 120px solid #168047;
+    left: 10px;
+    filter: drop-shadow(0 0 8px #0c7c45);
+}
+
+.b1 { top: 20px; }
+.b2 { top: 100px; transform: scale(1.3); }
+.b3 { top: 190px; transform: scale(1.6); }
+
+.trunk {
+    position: absolute;
+    background: #80502c;
+    width: 48px;
+    height: 65px;
+    bottom: -5px;
+    left: 86px;
+}
+
+.light {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: gold;
+    box-shadow: 0 0 15px currentColor;
+    z-index: 2;
+    animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.5; }
+    to { opacity: 1; filter: brightness(1.8); }
+}
+
+#santa {
+    font-size: 115px;
+    cursor: pointer;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+#message {
+    font-size: 20px;
+    color: #ffe6a0;
+    min-height: 30px;
+}
+
+button {
+    background: #b51f30;
+    border: 2px solid gold;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #e23b4b;
+    box-shadow: 0 0 15px gold;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.gift {
+    font-size: 35px;
+    cursor: pointer;
+}
+
+#controls {
+    position: relative;
+    z-index: 3;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Christmas Wonderland 🎄</h1>
+
+<p id="message">Welcome to the magical Christmas night!</p>
+
+<div id="scene">
+
+    <div id="tree">
+
+        <div class="star">★</div>
+
+        <div class="branch b1"></div>
+        <div class="branch b2"></div>
+        <div class="branch b3"></div>
+        <div class="trunk"></div>
+
+        <span class="light" style="top:80px;left:90px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:145px;left:40px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:160px;left:145px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:230px;left:15px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:250px;left:100px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:230px;left:185px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:310px;left:55px"
+        onclick="decorate(this)"></span>
+
+        <span class="light" style="top:310px;left:150px"
+        onclick="decorate(this)"></span>
+
+    </div>
+
+    <div>
+        <div id="santa" onclick="santaSpeak()">🎅</div>
+        <h2>Santa Claus</h2>
+        <div class="gift" onclick="openGift()">🎁 🎁 🎁</div>
+    </div>
+
+</div>
+
+<div id="controls">
+
+    <button onclick="toggleLights()">✨ Toggle Lights</button>
+
+    <button onclick="makeSnow()">❄ More Snow</button>
+
+    <button onclick="santaSpeak()">🎅 Talk to Santa</button>
+
+    <button onclick="toggleMusic()">🔔 Play Chime</button>
+
+    <br>
+
+    <label>Sound Volume:</label>
+    <input type="range" min="0" max="100" value="30"
+    oninput="volume=this.value/100">
+
+</div>
+
+<script>
+
+// SNOWFALL
+
+function makeSnow() {
+
+    for(let i=0;i<15;i++) {
+
+        let snow=document.createElement("div");
+
+        snow.className="snow";
+        snow.innerHTML="❄";
+
+        snow.style.left=Math.random()*100+"vw";
+        snow.style.fontSize=10+Math.random()*20+"px";
+        snow.style.animationDuration=3+Math.random()*5+"s";
+
+        document.body.appendChild(snow);
+
+        setTimeout(()=>snow.remove(),9000);
+    }
+}
+
+makeSnow();
+setInterval(makeSnow,1500);
+
+// TREE LIGHTS
+
+let lights=document.querySelectorAll(".light");
+
+let colors=["red","yellow","cyan","pink","orange","white"];
+let colorIndex=0;
+
+function decorate(light) {
+
+    light.style.background=colors[colorIndex];
+    light.style.color=colors[colorIndex];
+
+    colorIndex=(colorIndex+1)%colors.length;
+
+    sound();
+}
+
+function toggleLights() {
+
+    lights.forEach(light=>{
+        light.style.visibility=
+        light.style.visibility==="hidden"?"visible":"hidden";
+    });
+}
+
+// SANTA
+
+function santaSpeak() {
+
+    let speech=new SpeechSynthesisUtterance(
+        "Ho Ho Ho! Merry Christmas! Have a wonderful day!"
+    );
+
+    speech.lang="en-US";
+    speech.rate=0.9;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+
+    document.getElementById("message").innerText=
+    "Ho Ho Ho! Merry Christmas! 🎅";
+}
+
+// GIFTS
+
+let gifts=0;
+
+function openGift() {
+
+    gifts++;
+
+    let messages=[
+        "You found a little Christmas magic! ✨",
+        "Santa has a surprise for you! 🎁",
+        "Merry Christmas! Spread happiness! ❤️",
+        "A little joy makes the world brighter! 🌟"
+    ];
+
+    document.getElementById("message").innerText=
+    messages[(gifts-1)%messages.length];
+
+    sound();
+}
+
+// SOUND
+
+let volume=0.3;
+let audio;
+
+function sound() {
+
+    if(volume===0) return;
+
+    if(!audio) audio=new AudioContext();
+
+    if(audio.state==="suspended") audio.resume();
+
+    let oscillator=audio.createOscillator();
+    let gain=audio.createGain();
+
+    oscillator.type="sine";
+    oscillator.frequency.value=700+Math.random()*500;
+
+    gain.gain.setValueAtTime(volume*0.15,audio.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,audio.currentTime+0.5
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime+0.5);
+}
+
+function toggleMusic() {
+    sound();
+}
+
+</script>
+
+</body>
+</html>
